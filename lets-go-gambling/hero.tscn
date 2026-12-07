@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://qdcoiyfdekxm"]
+
+[ext_resource type="Texture2D" uid="uid://0d5keqh74882" path="res://Assets/Temp Assets/Screenshot 2026-11-08 161711.png" id="1_780bu"]
+[ext_resource type="Script" uid="uid://uk0ltqe818ha" path="res://hero.gd" id="1_p1r5x"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_os5e7"]
+radius = 25.495098
+
+[node name="Hero" type="CharacterBody2D" unique_id=1769087012 groups=["hero"]]
+motion_mode = 1
+script = ExtResource("1_p1r5x")
+danger_radius = 120.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1425413110]
+scale = Vector2(0.175, 0.175)
+texture = ExtResource("1_780bu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1978816410 groups=["hero"]]
+shape = SubResource("CircleShape2D_os5e7")
