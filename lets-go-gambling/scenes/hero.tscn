@@ -9,9 +9,9 @@ radius = 25.495098
 [node name="Hero" type="CharacterBody2D" unique_id=1769087012 groups=["hero"]]
 motion_mode = 1
 script = ExtResource("1_p1r5x")
-attack_range = 100.0
+attack_range = 120.0
+keep_distance = 90.0
 danger_radius = 200.0
-wall_margin = 100.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1425413110]
 scale = Vector2(0.175, 0.175)

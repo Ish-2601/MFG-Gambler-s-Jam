@@ -1,19 +1,38 @@
 extends CharacterBody2D
 
+signal died
+
 @export var speed: float = 110.0
 @export var attack_range: float = 80.0
 @export var keep_distance: float = 60.0
 @export var danger_radius: float = 180.0
 @export var crowd_limit: int = 4
-@export var wall_margin: float = 150.0  # CHANGED: was 100
-@export var wall_strength: float = 2.0  # NEW
-@export var center_pull: float = 1.5  # NEW
+@export var wall_margin: float = 150.0
+@export var wall_strength: float = 2.0
+@export var center_pull: float = 1.5
+
+@export var slash_damage: float = 10.0
+@export var slash_cooldown: float = 0.8
+@export var slash_arc_degrees: float = 120.0
+
+@export var health_per_level: float = 10.0
+@export var damage_per_level: float = 2.0
 
 #Max health and current health if that wasn't entirely obvious ;-;
 @export var healthMax: float = 100.0
-@export var currentHealth = healthMax
+var currentHealth: float
 
-func _physics_process(_delta: float) -> void:
+var level: int = 1
+var xp: int = 0
+
+var slash_timer: float = 0.0
+var slash_visual_time: float = 0.0
+var slash_direction := Vector2.RIGHT
+
+func _ready() -> void:
+	currentHealth = healthMax
+
+func _physics_process(delta: float) -> void:
 	var enemies := get_tree().get_nodes_in_group("enemies")
 
 	var nearest: Node2D = null
@@ -35,9 +54,9 @@ func _physics_process(_delta: float) -> void:
 			var closeness := 1.0 - distance / danger_radius
 			away += enemy.global_position.direction_to(global_position) * closeness
 
-	var screen_center := get_viewport_rect().size / 2  # NEW
-	var edge_amount := global_position.distance_to(screen_center) / screen_center.length()  # NEW
-	away += global_position.direction_to(screen_center) * edge_amount * center_pull  # NEW
+	var screen_center := get_viewport_rect().size / 2
+	var edge_amount := global_position.distance_to(screen_center) / screen_center.length()
+	away += global_position.direction_to(screen_center) * edge_amount * center_pull
 
 	var direction := Vector2.ZERO
 	if nearby_count > crowd_limit:
@@ -49,11 +68,52 @@ func _physics_process(_delta: float) -> void:
 		elif nearest_distance < keep_distance:
 			direction = away.normalized()
 
-	direction += wall_push() * wall_strength  # CHANGED: multiplied by wall_strength
+	direction += wall_push() * wall_strength
 	velocity = direction.normalized() * speed
 	move_and_slide()
 
 	global_position = global_position.clamp(Vector2.ZERO, get_viewport_rect().size)
+
+	slash_timer -= delta
+	if slash_timer <= 0.0 and nearest != null and nearest_distance <= attack_range:
+		slash(nearest, enemies)
+		slash_timer = slash_cooldown
+
+	if slash_visual_time > 0.0:
+		slash_visual_time -= delta
+		queue_redraw()
+
+
+func slash(target: Node2D, enemies: Array[Node]) -> void:
+	slash_direction = global_position.direction_to(target.global_position)
+	var half_arc := deg_to_rad(slash_arc_degrees) / 2.0
+	for enemy: Node2D in enemies:
+		var offset := enemy.global_position - global_position
+		if offset.length() <= attack_range and absf(slash_direction.angle_to(offset)) <= half_arc:
+			enemy.take_damage(slash_damage)
+	slash_visual_time = 0.15
+	queue_redraw()
+
+
+func xp_to_next_level() -> int:
+	return 5 + level * 5
+
+
+func gain_xp(amount: int) -> void:
+	xp += amount
+	while xp >= xp_to_next_level():
+		xp -= xp_to_next_level()
+		level_up()
+	queue_redraw()
+
+
+func level_up() -> void:
+	level += 1
+	healthMax += health_per_level
+	currentHealth += health_per_level
+	slash_damage += damage_per_level
+	print("Level up! Now level ", level)
+
 
 func wall_push() -> Vector2:
 	var screen := get_viewport_rect().size
@@ -68,14 +128,36 @@ func wall_push() -> Vector2:
 		push.y -= 1.0 - (screen.y - global_position.y) / wall_margin
 	return push
 
+
 func _draw() -> void:
 	draw_arc(Vector2.ZERO, danger_radius, 0, TAU, 48, Color.YELLOW, 2.0)
 	draw_arc(Vector2.ZERO, attack_range, 0, TAU, 48, Color.RED, 2.0)
 	draw_arc(Vector2.ZERO, keep_distance, 0, TAU, 48, Color.CYAN, 2.0)
 
+	if slash_visual_time > 0.0:
+		var angle := slash_direction.angle()
+		var half_arc := deg_to_rad(slash_arc_degrees) / 2.0
+		draw_arc(Vector2.ZERO, attack_range, angle - half_arc, angle + half_arc, 24, Color.WHITE, 6.0)
+
+	var bar_width := 50.0
+	var fill := bar_width * currentHealth / healthMax
+	draw_rect(Rect2(-bar_width / 2.0, -45.0, bar_width, 6.0), Color.DARK_RED)
+	draw_rect(Rect2(-bar_width / 2.0, -45.0, fill, 6.0), Color.GREEN)
+
+	var xp_fill := bar_width * float(xp) / xp_to_next_level()
+	draw_rect(Rect2(-bar_width / 2.0, -38.0, bar_width, 3.0), Color.DIM_GRAY)
+	draw_rect(Rect2(-bar_width / 2.0, -38.0, xp_fill, 3.0), Color.DODGER_BLUE)
+
+	draw_string(ThemeDB.fallback_font, Vector2(-bar_width / 2.0, -50.0), "Lv " + str(level), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)
+
+
 # Makes the health drop wow
-func takeDamage(damage):
-	if currentHealth > 0 and damage < currentHealth:
-		currentHealth = currentHealth - damage
-	elif damage >= currentHealth:
-			currentHealth = 0
+func takeDamage(damage: float) -> void:
+	if currentHealth <= 0.0:
+		return
+	currentHealth = maxf(currentHealth - damage, 0.0)
+	queue_redraw()
+	if currentHealth == 0.0:
+		print("The hero died")
+		died.emit()
+		queue_free()
