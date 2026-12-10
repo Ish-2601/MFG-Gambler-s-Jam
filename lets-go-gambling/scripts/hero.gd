@@ -9,6 +9,10 @@ extends CharacterBody2D
 @export var wall_strength: float = 2.0  # NEW
 @export var center_pull: float = 1.5  # NEW
 
+#Max health and current health if that wasn't entirely obvious ;-;
+@export var healthMax: float = 100.0
+@export var currentHealth = healthMax
+
 func _physics_process(_delta: float) -> void:
 	var enemies := get_tree().get_nodes_in_group("enemies")
 
@@ -16,6 +20,10 @@ func _physics_process(_delta: float) -> void:
 	var nearest_distance := INF
 	var away := Vector2.ZERO
 	var nearby_count := 0
+
+	if Input.is_action_just_pressed("test_damage"):
+		takeDamage(3)
+		print(currentHealth)
 
 	for enemy: Node2D in enemies:
 		var distance := global_position.distance_to(enemy.global_position)
@@ -47,7 +55,6 @@ func _physics_process(_delta: float) -> void:
 
 	global_position = global_position.clamp(Vector2.ZERO, get_viewport_rect().size)
 
-
 func wall_push() -> Vector2:
 	var screen := get_viewport_rect().size
 	var push := Vector2.ZERO
@@ -61,8 +68,14 @@ func wall_push() -> Vector2:
 		push.y -= 1.0 - (screen.y - global_position.y) / wall_margin
 	return push
 
-
 func _draw() -> void:
 	draw_arc(Vector2.ZERO, danger_radius, 0, TAU, 48, Color.YELLOW, 2.0)
 	draw_arc(Vector2.ZERO, attack_range, 0, TAU, 48, Color.RED, 2.0)
 	draw_arc(Vector2.ZERO, keep_distance, 0, TAU, 48, Color.CYAN, 2.0)
+
+# Makes the health drop wow
+func takeDamage(damage):
+	if currentHealth > 0 and damage < currentHealth:
+		currentHealth = currentHealth - damage
+	elif damage >= currentHealth:
+			currentHealth = 0
