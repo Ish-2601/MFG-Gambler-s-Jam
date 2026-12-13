@@ -6,6 +6,7 @@ extends Enemy
 @export var dive_speed_scale: float = 3.0
 @export var retreat_time: float = 0.9
 @export var bite_range: float = 45.0
+@export var sprite_variants: Array[Texture2D] = []
 
 var frame_timer: float = 0.0
 var fly_speed: float
@@ -15,6 +16,10 @@ var dive_direction := Vector2.ZERO
 var has_bitten := false
 
 func _ready() -> void:
+	if not sprite_variants.is_empty():
+		var look: Texture2D = sprite_variants.pick_random()
+		$Sprite2D.texture = look
+		$Sprite2D.hframes = look.get_width() / look.get_height()
 	super()
 	fly_speed = speed
 	$Sprite2D.frame = randi() % $Sprite2D.hframes

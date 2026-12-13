@@ -36,7 +36,6 @@ var icons: Array[Texture2D] = []
 var counts: Array[int] = []
 var rows: Array[MonsterRow] = []
 var min_points: int = 0
-var max_points: int = 0
 var malfunction := Malfunction.NONE
 var banned_index: int = -1
 var speed_before_jam: float = 0.5
@@ -59,9 +58,8 @@ func _ready() -> void:
 	_on_speed_changed(speed_slider.value)
 	hide()
 
-func open(wave_number: int, new_min: int, new_max: int) -> void:
+func open(wave_number: int, new_min: int) -> void:
 	min_points = new_min
-	max_points = new_max
 	title_label.text = "Plan wave %d" % wave_number
 	for i in counts.size():
 		counts[i] = 0
@@ -110,7 +108,7 @@ func roll_order(wave_number: int) -> void:
 			if i != banned_index:
 				choices.append(i)
 		order_index = choices.pick_random()
-		order_count = mini(randi_range(2, 4), max_points / enemy_types[order_index].cost)
+		order_count = randi_range(2, 4)
 	order_label.visible = order_index >= 0
 
 func order_met() -> bool:
@@ -157,14 +155,12 @@ func refresh() -> void:
 	for i in counts.size():
 		rows[i].show_count(counts[i])
 	var total := total_points()
-	points_label.text = "Points spent: %d      Budget: %d to %d points" % [total, min_points, max_points]
+	points_label.text = "Points spent: %d      Minimum: %d points" % [total, min_points]
 	if total < min_points:
 		status_label.text = "Spend at least %d more points to send the wave." % (min_points - total)
-	elif total > max_points:
-		status_label.text = "Over budget! Remove %d points." % (total - max_points)
 	else:
 		status_label.text = "Ready to send!"
-	start_button.disabled = total < min_points or total > max_points
+	start_button.disabled = total < min_points
 
 	if order_index >= 0:
 		var type := enemy_types[order_index]

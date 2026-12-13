@@ -29,6 +29,10 @@ extends Enemy
 @export var attack_frames: int = 12
 @export var frame_time: float = 0.1
 
+@export var rage_speed_scale: float = 1.3
+@export var rage_cooldown_scale: float = 0.85
+@export var rage_color: Color = Color(1, 0.55, 0.55)
+
 var swing_timer: float = 3.0
 var windup_left: float = 0.0
 var swing_clock: float = 99.0
@@ -45,6 +49,7 @@ var hop_clock: float = 0.0
 var hop_speed: float
 var base_scale: Vector2
 var frame_clock: float = 0.0
+var enraged := false
 
 func _ready() -> void:
 	super()
@@ -181,6 +186,14 @@ func shake_camera(strength: float) -> void:
 	var camera := get_viewport().get_camera_2d()
 	if camera != null:
 		camera.shake(strength)
+
+func enrage() -> void:
+	enraged = true
+	hop_speed *= rage_speed_scale
+	swing_cooldown *= rage_cooldown_scale
+	leap_cooldown *= rage_cooldown_scale
+	$Sprite2D.modulate = rage_color
+	shake_camera(20.0)
 
 func big_swing() -> void:
 	swing_timer = swing_cooldown

@@ -1,7 +1,7 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cdxfc4u7paqef"]
 
-[ext_resource type="Texture2D" path="res://Assets/Characters/Demon/mcwalkdown.png" id="1_down"]
-[ext_resource type="Texture2D" path="res://Assets/Characters/Demon/mcwalkside.png" id="2_side"]
+[ext_resource type="Texture2D" uid="uid://dyqrdj63qoewe" path="res://Assets/Characters/Demon/mcwalkdown.png" id="1_down"]
+[ext_resource type="Texture2D" uid="uid://cfwbbwfsv2224" path="res://Assets/Characters/Demon/mcwalkside.png" id="2_side"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_down0"]
 atlas = ExtResource("1_down")
@@ -73,7 +73,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_down0")
 }],
-"loop": true,
+"loop": 1,
 "name": &"stand",
 "speed": 5.0
 }, {
@@ -102,7 +102,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_down7")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_down",
 "speed": 10.0
 }, {
@@ -131,7 +131,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_side7")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_side",
 "speed": 10.0
 }]

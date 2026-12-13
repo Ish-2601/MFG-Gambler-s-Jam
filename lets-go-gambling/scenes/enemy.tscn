@@ -16,6 +16,7 @@ script = ExtResource("2_iifgy")
 shape = SubResource("CircleShape2D_os5e7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1425413110]
+show_behind_parent = true
 texture_filter = 1
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("3_epg4t")

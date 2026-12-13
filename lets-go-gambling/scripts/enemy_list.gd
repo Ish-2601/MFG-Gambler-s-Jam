@@ -2,6 +2,7 @@ class_name EnemyList
 
 static func monsters() -> Array[EnemyType]:
 	var grunt := new_type("Grunt", 1, 20, 4, 70, 1, Color.WHITE, 1.0)
+	grunt.scene = load("res://scenes/grunt.tscn")
 	grunt.summary = "Walks up and slashes him"
 	grunt.description = "The Demon Lord's basic foot soldier. Walks straight at the hero and slashes him up close. Cheap, steady and easy to plan with."
 	var bat := new_type("Bat", 1, 8, 3, 140, 1, Color.WHITE, 0.6)
@@ -21,7 +22,7 @@ static func monsters() -> Array[EnemyType]:
 	slime.scene = load("res://scenes/slime.tscn")
 	slime.summary = "Body-slams, splits in two"
 	slime.description = "Hops toward him and BODY-SLAMS everything around it when it lands. When it dies, it SPLITS into two small slimes, so one Slime is really three fights."
-	var brute := new_type("Brute", 4, 70, 10, 45, 4, Color.SADDLE_BROWN, 1.5)
+	var brute := new_type("Brute", 4, 70, 10, 45, 4, Color.WHITE, 1.5)
 	brute.scene = load("res://scenes/brute.tscn")
 	brute.summary = "Slow, huge ground pound"
 	brute.description = "Big, slow and very tough. It stops, winds up (watch the red circle) and POUNDS the ground for big damage. He can dodge it if he's quick."
@@ -41,19 +42,19 @@ static func icon(type: EnemyType) -> Texture2D:
 	return atlas
 
 static func bosses() -> Array[EnemyType]:
-	var barnaclus := new_boss("Barnaclus", "res://scenes/barnaclus_knight.tscn", "res://Assets/Portraits/Barnaclus/barnaclus_default.png", 340, 55, Color.WHITE, 2.0)
+	var barnaclus := new_boss("Barnaclus", "res://scenes/barnaclus_knight.tscn", "res://Assets/Portraits/Barnaclus/barnaclus_default.png", 600, 55, Color.WHITE, 2.0)
 	barnaclus.portrait_happy = load("res://Assets/Portraits/Barnaclus/barnaclus_happy.png")
 	barnaclus.portrait_spooked = load("res://Assets/Portraits/Barnaclus/barnaclus_spooked.png")
 	barnaclus.intro_line = "Barnaclus: \"Hah! THIS is the hero?\nI'll flatten him before he lifts that little sword.\""
 	barnaclus.victory_line = "Barnaclus: \"Too easy!\nTell the Demon Lord to send me a real challenge.\""
 	barnaclus.defeat_line = "Barnaclus: \"W-wait! Nobody said he could\nhit THAT hard!\""
 
-	var enraged := new_boss("Enraged Barnaclus", "res://scenes/barnaclus_enraged.tscn", "res://Assets/Bosses/barnaclus_blue_portrait.png", 750, 65, Color.WHITE, 2.2)
+	var enraged := new_boss("Enraged Barnaclus", "res://scenes/barnaclus_enraged.tscn", "res://Assets/Bosses/barnaclus_blue_portrait.png", 1050, 65, Color.WHITE, 2.2)
 	enraged.intro_line = "Barnaclus: \"You again?! I've been training too, you know.\nThis time I'm not holding back!\""
 	enraged.victory_line = "Barnaclus: \"HA! Who's the weakling now?\""
 	enraged.defeat_line = "Barnaclus: \"Twice?! How is he getting\nso strong so fast?!\""
 
-	var unleashed := new_boss("Barnaclus Unleashed", "res://scenes/barnaclus_unleashed.tscn", "res://Assets/Bosses/barnaclus_yellow_portrait.png", 1250, 75, Color.WHITE, 2.2)
+	var unleashed := new_boss("Barnaclus Unleashed", "res://scenes/barnaclus_unleashed.tscn", "res://Assets/Bosses/barnaclus_yellow_portrait.png", 1750, 75, Color.WHITE, 2.2)
 	unleashed.intro_line = "Barnaclus: \"The Demon Lord gave me ALL his power.\nNo more games, hero. This ends now!\""
 	unleashed.victory_line = "Barnaclus: \"It's over. Go tell the Demon Lord\nhis little hero is finished.\""
 	unleashed.defeat_line = "Barnaclus: \"*sniff* ...I had ALL the Demon Lord's power...\nAnd I still lost to that little sword...\nTh-this isn't fair! *sob*\""
@@ -61,7 +62,7 @@ static func bosses() -> Array[EnemyType]:
 	return [barnaclus, enraged, unleashed]
 
 static func new_boss(display_name: String, scene_path: String, portrait_path: String, health: float, speed: float, color: Color, size: float) -> EnemyType:
-	var boss := new_type(display_name, 0, health, 7, speed, 15, color, size)
+	var boss := new_type(display_name, 0, health, 3, speed, 15, color, size)
 	boss.scene = load(scene_path)
 	boss.portrait = load(portrait_path)
 	boss.portrait_happy = boss.portrait

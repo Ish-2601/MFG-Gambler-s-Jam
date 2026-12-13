@@ -1,8 +1,32 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://dgqo7b322cbbf"]
 
-[ext_resource type="Texture2D" path="res://Assets/Characters/Hero/herowalksouth.png" id="1_south"]
-[ext_resource type="Texture2D" path="res://Assets/Characters/Hero/herowalkside.png" id="2_side"]
-[ext_resource type="Texture2D" path="res://Assets/Characters/Hero/heroattack_x3.png" id="3_attack"]
+[ext_resource type="Texture2D" uid="uid://ctnhycsymioxf" path="res://Assets/Characters/Hero/herowalksouth.png" id="1_south"]
+[ext_resource type="Texture2D" uid="uid://85k5av8bntcs" path="res://Assets/Characters/Hero/herowalkside.png" id="2_side"]
+[ext_resource type="Texture2D" uid="uid://dmhehbyo1p605" path="res://Assets/Characters/Hero/heroattack_x3.png" id="3_attack"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_attack0"]
+atlas = ExtResource("3_attack")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_attack1"]
+atlas = ExtResource("3_attack")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_attack2"]
+atlas = ExtResource("3_attack")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_attack3"]
+atlas = ExtResource("3_attack")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_attack4"]
+atlas = ExtResource("3_attack")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_attack5"]
+atlas = ExtResource("3_attack")
+region = Rect2(640, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_south0"]
 atlas = ExtResource("1_south")
@@ -68,37 +92,36 @@ region = Rect2(768, 0, 128, 128)
 atlas = ExtResource("2_side")
 region = Rect2(896, 0, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_attack0"]
-atlas = ExtResource("3_attack")
-region = Rect2(0, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_attack1"]
-atlas = ExtResource("3_attack")
-region = Rect2(128, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_attack2"]
-atlas = ExtResource("3_attack")
-region = Rect2(256, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_attack3"]
-atlas = ExtResource("3_attack")
-region = Rect2(384, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_attack4"]
-atlas = ExtResource("3_attack")
-region = Rect2(512, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_attack5"]
-atlas = ExtResource("3_attack")
-region = Rect2(640, 0, 128, 128)
-
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_attack0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_attack1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_attack2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_attack3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_attack4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_attack5")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_south0")
 }],
-"loop": true,
+"loop": 1,
 "name": &"stand",
 "speed": 5.0
 }, {
@@ -127,7 +150,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_south7")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_down",
 "speed": 10.0
 }, {
@@ -156,30 +179,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_side7")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_side",
 "speed": 10.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_attack0")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_attack1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_attack2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_attack3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_attack4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_attack5")
-}],
-"loop": false,
-"name": &"attack",
-"speed": 15.0
 }]

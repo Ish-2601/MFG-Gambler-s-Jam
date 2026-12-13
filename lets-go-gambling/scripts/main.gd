@@ -3,8 +3,9 @@ extends Node2D
 const LAST_WAVE := 15
 const BOSS_EVERY := 5
 const SAFE_DAMAGE := 0.35
+const SAFE_DAMAGE_PER_WAVE := 0.01
 const MAX_SUSPICION_GAIN := 40.0
-const SUSPICION_DECAY := 10.0
+const SUSPICION_DECAY := 5.0
 const ORDER_REWARD := 5.0
 const ORDER_PENALTY := 15.0
 const HEAL_BETWEEN_WAVES := 0.5
@@ -30,6 +31,8 @@ const HEAL_BETWEEN_WAVES := 0.5
 @onready var fight_label: Label = %FightLabel
 @onready var wave_banner: Label = %WaveBanner
 @onready var speed_controls: PanelContainer = $UI/SpeedControls
+@onready var boss_bar: PanelContainer = $UI/BossBar
+@onready var boss_health_bar: ProgressBar = %BossHealthBar
 
 var wave_number: int = 1
 var suspicion: float = 0.0
@@ -74,6 +77,7 @@ func add_click_sound(node: Node) -> void:
 func _process(_delta: float) -> void:
 	if fighting:
 		update_fight_label()
+		update_boss_bar()
 
 func _on_start_pressed() -> void:
 	title_panel.hide()
@@ -103,6 +107,9 @@ func show_next_page() -> void:
 func is_boss_wave() -> bool:
 	return wave_number % BOSS_EVERY == 0 and boss_count < EnemyList.bosses().size()
 
+func safe_damage() -> float:
+	return SAFE_DAMAGE + SAFE_DAMAGE_PER_WAVE * (wave_number - 1)
+
 func update_environment() -> void:
 	$Environment/Grass.visible = wave_number <= 5
 	$Environment/Cave.visible = wave_number > 5 and wave_number <= 10
@@ -129,6 +136,11 @@ func start_boss_wave() -> void:
 	start_fight("Wave %d: %s" % [wave_number, boss.display_name])
 	spawner.start_wave(boss_wave, 0.0)
 	hero.say(hero.get_node("Voices/BossIncoming"))
+	$Music.stream_paused = true
+	$BossMusic.play()
+	%BossName.text = boss.display_name
+	boss_health_bar.value = 100.0
+	boss_bar.show()
 
 func start_fight(banner_text: String) -> void:
 	fighting = true
@@ -137,7 +149,10 @@ func start_fight(banner_text: String) -> void:
 	appraisal_panel.hide()
 	speed_controls.start()
 	$WaveStartSound.play()
-	wave_banner.text = banner_text
+	show_banner(banner_text)
+
+func show_banner(text: String) -> void:
+	wave_banner.text = text
 	var tween := create_tween()
 	tween.tween_property(wave_banner, "modulate:a", 1.0, 0.25).from(0.0)
 	tween.tween_interval(0.8)
@@ -146,7 +161,40 @@ func start_fight(banner_text: String) -> void:
 func end_fight() -> void:
 	fighting = false
 	fight_panel.hide()
+	boss_bar.hide()
 	speed_controls.stop()
+	$BossMusic.stop()
+	$Music.stream_paused = false
+
+func update_boss_bar() -> void:
+	var boss: Node2D = get_tree().get_first_node_in_group("boss")
+	if boss == null:
+		return
+	boss_health_bar.value = maxf(boss.health, 0.0) / boss.max_health * 100.0
+	if boss.health <= 0.0:
+		boss.remove_from_group("boss")
+		boss_defeated()
+	elif not boss.enraged and boss.health <= boss.max_health / 2.0:
+		boss.enrage()
+		boss_enraged(boss.type.display_name)
+
+func boss_enraged(boss_name: String) -> void:
+	show_banner("%s is furious!" % boss_name)
+	var monsters := EnemyList.monsters()
+	var minions: Array[EnemyType] = []
+	for i in 2 + boss_count:
+		minions.append(monsters.pick_random())
+	spawner.start_wave(minions, 0.5)
+
+func boss_defeated() -> void:
+	spawner.spawn_queue.clear()
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		enemy.die()
+	$Camera.shake(30.0)
+	Engine.time_scale = 0.25
+	await get_tree().create_timer(1.5, true, false, true).timeout
+	if fighting:
+		Engine.time_scale = 2.0 if speed_controls.fast else 1.0
 
 func update_fight_label() -> void:
 	if not is_instance_valid(hero):
@@ -157,13 +205,12 @@ func update_fight_label() -> void:
 		fight_label.modulate = Color.WHITE
 		return
 	var left: int = spawner.spawn_queue.size() + get_tree().get_nodes_in_group("enemies").size()
-	fight_label.text = "Monsters left: %d      Hurt this wave: %d%%  (aim for at least %d%%)" % [left, roundi(hurt * 100), roundi(SAFE_DAMAGE * 100)]
-	fight_label.modulate = Color(0.6, 1, 0.6) if hurt >= SAFE_DAMAGE else Color.WHITE
+	fight_label.text = "Monsters left: %d      Hurt this wave: %d%%  (aim for at least %d%%)" % [left, roundi(hurt * 100), roundi(safe_damage() * 100)]
+	fight_label.modulate = Color(0.6, 1, 0.6) if hurt >= safe_damage() else Color.WHITE
 
 func open_builder() -> void:
 	var min_points := 8 + 4 * (wave_number - 1)
-	var max_points := int(min_points * 1.5)
-	wave_builder.open(wave_number, min_points, max_points)
+	wave_builder.open(wave_number, min_points)
 
 func _on_wave_confirmed(enemies: Array[EnemyType], interval: float) -> void:
 	order_given = wave_builder.order_index >= 0
@@ -177,6 +224,7 @@ func _on_wave_finished() -> void:
 	end_fight()
 	if game_over:
 		return
+	hero.say(hero.get_node("Voices/Victory"))
 	if is_boss_wave():
 		var boss: EnemyType = EnemyList.bosses()[boss_count]
 		boss_count += 1
@@ -198,11 +246,11 @@ func _on_wave_finished() -> void:
 	var damage_fraction: float = hero.damage_this_wave / hero.healthMax
 	var change: float
 	var reaction: String
-	if damage_fraction >= SAFE_DAMAGE:
+	if damage_fraction >= safe_damage():
 		change = -SUSPICION_DECAY
 		reaction = "The Demon Lord nods. That looked convincing."
 	else:
-		change = MAX_SUSPICION_GAIN * (1.0 - damage_fraction / SAFE_DAMAGE)
+		change = MAX_SUSPICION_GAIN * (1.0 - damage_fraction / safe_damage())
 		reaction = "The Demon Lord narrows his eyes... that was far too easy."
 	if order_given and order_obeyed:
 		change -= ORDER_REWARD
@@ -221,7 +269,7 @@ func _on_wave_finished() -> void:
 	hero.heal(hero.healthMax * HEAL_BETWEEN_WAVES)
 	var hero_line: String = Story.HERO_HURT_LINES.pick_random()
 	var face := Story.HERO
-	if damage_fraction < SAFE_DAMAGE:
+	if damage_fraction < safe_damage():
 		hero_line = Story.HERO_EASY_LINES.pick_random()
 		face = Story.HERO_HAPPY
 	var body := "%s\n\nThe hero lost %d%% of his health.\n%s\n\nSuspicion %+d  (now %d / 100)\nHe heals half his health before the next wave." % [hero_line, roundi(damage_fraction * 100), reaction, roundi(change), roundi(suspicion)]

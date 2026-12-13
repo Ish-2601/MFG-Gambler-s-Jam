@@ -389,6 +389,9 @@ func show_damage_number(amount: float) -> void:
 func die() -> void:
 	set_physics_process(false)
 	remove_from_group("hero")
+	for voice: AudioStreamPlayer2D in $Voices.get_children():
+		voice.stop()
+	$Voices/Death.play()
 	var tween := create_tween().set_parallel()
 	tween.tween_property(sprite, "rotation", PI / 2.0, 0.5)
 	tween.tween_property(self, "modulate:a", 0.0, 0.6).set_delay(0.6)

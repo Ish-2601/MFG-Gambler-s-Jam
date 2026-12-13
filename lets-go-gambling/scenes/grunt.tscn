@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://c811jkef6mgxu" path="res://scenes/enemy.tscn" id="1_enemy"]
+[ext_resource type="Texture2D" path="res://Assets/Monsters/goblim.png" id="2_gob"]
+
+[node name="Grunt" unique_id=1769087012 instance=ExtResource("1_enemy")]
+waddle_angle = 0.0
+bob_height = 0.0
+
+[node name="Sprite2D" parent="." index="1" unique_id=1425413110]
+scale = Vector2(3, 3)
+texture = ExtResource("2_gob")
+hframes = 8

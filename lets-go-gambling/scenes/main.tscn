@@ -18,6 +18,7 @@
 [ext_resource type="AudioStream" path="res://Assets/Music/background_music.ogg" id="15_music"]
 [ext_resource type="AudioStream" path="res://Assets/Sounds/button_click.wav" id="16_click"]
 [ext_resource type="AudioStream" path="res://Assets/Sounds/wave_start.wav" id="17_wave"]
+[ext_resource type="AudioStream" uid="uid://buw1wssaawlb7" path="res://Assets/Music/boss_music.mp3" id="18_b7wq2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health"]
 bg_color = Color(0.45, 0.65, 0.45, 1)
@@ -27,6 +28,9 @@ bg_color = Color(0.45, 0.55, 0.7, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_suspicion"]
 bg_color = Color(0.7, 0.35, 0.35, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k4b2n"]
+bg_color = Color(0.85, 0.2, 0.2, 1)
 
 [node name="Main" type="Node2D" unique_id=241676649]
 texture_filter = 1
@@ -50,6 +54,11 @@ process_mode = 3
 stream = ExtResource("15_music")
 volume_db = -12.0
 autoplay = true
+
+[node name="BossMusic" type="AudioStreamPlayer" parent="." unique_id=1847203615]
+process_mode = 3
+stream = ExtResource("18_b7wq2")
+volume_db = -12.0
 
 [node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=1093582716]
 process_mode = 3
@@ -187,6 +196,39 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Monsters left: 0      Hurt this wave: 0%  (aim for 35%+)"
 horizontal_alignment = 1
+
+[node name="BossBar" type="PanelContainer" parent="UI" unique_id=1938572046]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -80.0
+offset_right = 240.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("9_theme")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/BossBar" unique_id=1402958361]
+layout_mode = 2
+
+[node name="BossName" type="Label" parent="UI/BossBar/VBoxContainer" unique_id=1764029385]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Barnaclus"
+horizontal_alignment = 1
+
+[node name="BossHealthBar" type="ProgressBar" parent="UI/BossBar/VBoxContainer" unique_id=1285930417]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_k4b2n")
+value = 100.0
+show_percentage = false
 
 [node name="WaveBanner" type="Label" parent="UI" unique_id=1659302748]
 unique_name_in_owner = true

@@ -6,8 +6,11 @@
 
 [node name="Brute" unique_id=1769087012 instance=ExtResource("1_enemy")]
 script = ExtResource("2_brute")
+waddle_angle = 0.0
+bob_height = 0.0
 
 [node name="Sprite2D" parent="." index="1" unique_id=1425413110]
 texture_filter = 1
-scale = Vector2(1.2, 1.2)
+scale = Vector2(2, 2)
 texture = ExtResource("3_brute")
+hframes = 8

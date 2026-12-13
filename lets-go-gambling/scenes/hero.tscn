@@ -2,25 +2,41 @@
 
 [ext_resource type="Script" uid="uid://uk0ltqe818ha" path="res://scripts/hero.gd" id="1_p1r5x"]
 [ext_resource type="PackedScene" path="res://scenes/projectile.tscn" id="2_proj"]
-[ext_resource type="SpriteFrames" path="res://Assets/Characters/Hero/hero_frames.tres" id="3_frames"]
-[ext_resource type="AudioStream" path="res://Assets/Sounds/hero_slash.wav" id="4_slash"]
+[ext_resource type="SpriteFrames" uid="uid://dgqo7b322cbbf" path="res://Assets/Characters/Hero/hero_frames.tres" id="3_frames"]
+[ext_resource type="AudioStream" uid="uid://1trvbcwxyls0" path="res://Assets/Sounds/hero_slash.wav" id="4_slash"]
 [ext_resource type="AudioStream" path="res://Assets/Sounds/Hero Voice/slash_voices.tres" id="5_slash_voice"]
-[ext_resource type="AudioStream" path="res://Assets/Sounds/Hero Voice/voice_fireball.wav" id="6_fireball"]
-[ext_resource type="AudioStream" path="res://Assets/Sounds/Hero Voice/voice_spin_time.wav" id="7_spin"]
+[ext_resource type="AudioStream" uid="uid://bdwd0vhmpgigg" path="res://Assets/Sounds/Hero Voice/voice_fireball.wav" id="6_fireball"]
+[ext_resource type="AudioStream" uid="uid://dy08g2qkmh5j8" path="res://Assets/Sounds/Hero Voice/voice_spin_time.wav" id="7_spin"]
 [ext_resource type="AudioStream" path="res://Assets/Sounds/Hero Voice/grunt_voices.tres" id="8_grunt"]
-[ext_resource type="AudioStream" path="res://Assets/Sounds/Hero Voice/voice_boss_incoming.wav" id="9_boss"]
-[ext_resource type="AudioStream" path="res://Assets/Sounds/fireball_shoot.wav" id="10_shoot"]
-[ext_resource type="AudioStream" path="res://Assets/Sounds/spin_whoosh.wav" id="11_whoosh"]
+[ext_resource type="AudioStream" uid="uid://ch5rj45aj7e54" path="res://Assets/Sounds/Hero Voice/voice_boss_incoming.wav" id="9_boss"]
+[ext_resource type="AudioStream" uid="uid://h6ma4pk5dlm5" path="res://Assets/Sounds/fireball_shoot.wav" id="10_shoot"]
+[ext_resource type="AudioStream" uid="uid://d0pq17jn5jblw" path="res://Assets/Sounds/spin_whoosh.wav" id="11_whoosh"]
 [ext_resource type="AudioStream" path="res://Assets/Sounds/dice_rolls.tres" id="12_dice"]
-[ext_resource type="AudioStream" path="res://Assets/Sounds/jackpot.wav" id="13_jackpot"]
+[ext_resource type="AudioStream" uid="uid://bkaj88jsr6sb1" path="res://Assets/Sounds/jackpot.wav" id="13_jackpot"]
+[ext_resource type="AudioStream" uid="uid://d28fh5lg4lx3f" path="res://Assets/Sounds/Hero Voice/voice_fireball_2.wav" id="14_q3n8d"]
+[ext_resource type="AudioStream" uid="uid://d3ov6ib7nmj4p" path="res://Assets/Sounds/Hero Voice/voice_spin_move.wav" id="15_w6r1t"]
+[ext_resource type="AudioStream" uid="uid://cqvnfgnqovhlq" path="res://Assets/Sounds/Hero Voice/voice_victory.wav" id="16_m4b9x"]
+[ext_resource type="AudioStream" uid="uid://dftjjs83ihac2" path="res://Assets/Sounds/Hero Voice/voice_you_died.wav" id="17_h7c2k"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_os5e7"]
 radius = 25.495098
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_f5k2p"]
+random_pitch = 1.05
+streams_count = 2
+stream_0/stream = ExtResource("6_fireball")
+stream_1/stream = ExtResource("14_q3n8d")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_s8v3n"]
+random_pitch = 1.05
+streams_count = 2
+stream_0/stream = ExtResource("7_spin")
+stream_1/stream = ExtResource("15_w6r1t")
+
 [node name="Hero" type="CharacterBody2D" unique_id=1769087012 groups=["hero"]]
 motion_mode = 1
 script = ExtResource("1_p1r5x")
-attack_range = 100.0
+attack_range = 150.0
 keep_distance = 80.0
 danger_radius = 200.0
 projectile_scene = ExtResource("2_proj")
@@ -62,11 +78,11 @@ stream = ExtResource("5_slash_voice")
 volume_db = -4.0
 
 [node name="Fireball" type="AudioStreamPlayer2D" parent="Voices" unique_id=1739204815]
-stream = ExtResource("6_fireball")
+stream = SubResource("AudioStreamRandomizer_f5k2p")
 volume_db = -4.0
 
 [node name="Spin" type="AudioStreamPlayer2D" parent="Voices" unique_id=1460385927]
-stream = ExtResource("7_spin")
+stream = SubResource("AudioStreamRandomizer_s8v3n")
 volume_db = -4.0
 
 [node name="Hurt" type="AudioStreamPlayer2D" parent="Voices" unique_id=1928364051]
@@ -75,4 +91,12 @@ volume_db = -4.0
 
 [node name="BossIncoming" type="AudioStreamPlayer2D" parent="Voices" unique_id=1302958476]
 stream = ExtResource("9_boss")
+volume_db = -2.0
+
+[node name="Victory" type="AudioStreamPlayer2D" parent="Voices" unique_id=1583920174]
+stream = ExtResource("16_m4b9x")
+volume_db = -2.0
+
+[node name="Death" type="AudioStreamPlayer2D" parent="Voices" unique_id=1204857369]
+stream = ExtResource("17_h7c2k")
 volume_db = -2.0

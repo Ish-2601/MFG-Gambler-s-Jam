@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://cqvnfgnqovhlq"
-path="res://.godot/imported/voice_grunt_6.wav-dc4d95e5b39024db49a7ad6c92f57561.sample"
+path="res://.godot/imported/voice_victory.wav-636d6f27b1c583dd5e3f3c551f8cce8a.sample"
 
 [deps]
 
-source_file="res://Assets/Sounds/Hero Voice/voice_grunt_6.wav"
-dest_files=["res://.godot/imported/voice_grunt_6.wav-dc4d95e5b39024db49a7ad6c92f57561.sample"]
+source_file="res://Assets/Sounds/Hero Voice/voice_victory.wav"
+dest_files=["res://.godot/imported/voice_victory.wav-636d6f27b1c583dd5e3f3c551f8cce8a.sample"]
 
 [params]
 
