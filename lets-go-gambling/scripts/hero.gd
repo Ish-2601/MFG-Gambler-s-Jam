@@ -18,9 +18,14 @@ signal died
 @export var health_per_level: float = 10.0
 @export var damage_per_level: float = 2.0
 
-#Max health and current health if that wasn't entirely obvious ;-;
+# Max health, current health, and damage remaining 
+# (after damage resets in the gainCoins function) if that wasn't entirely obvious ;-;
 @export var healthMax: float = 100.0
 var currentHealth: float
+var damageRemainder = 0
+
+#Coins the actual user has
+var coinCount = 0
 
 var level: int = 1
 var xp: int = 0
@@ -31,6 +36,7 @@ var slash_direction := Vector2.RIGHT
 
 func _ready() -> void:
 	currentHealth = healthMax
+
 
 func _physics_process(delta: float) -> void:
 	var enemies := get_tree().get_nodes_in_group("enemies")
@@ -43,7 +49,9 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("test_damage"):
 		takeDamage(3)
 		print(currentHealth)
+		print(coinCount)
 
+# Finds enemy based on distance
 	for enemy: Node2D in enemies:
 		var distance := global_position.distance_to(enemy.global_position)
 		if distance < nearest_distance:
@@ -83,7 +91,8 @@ func _physics_process(delta: float) -> void:
 		slash_visual_time -= delta
 		queue_redraw()
 
-
+# Tells the direction of where to swing by using the global psotion of the target
+# Swings at closest
 func slash(target: Node2D, enemies: Array[Node]) -> void:
 	slash_direction = global_position.direction_to(target.global_position)
 	var half_arc := deg_to_rad(slash_arc_degrees) / 2.0
@@ -150,14 +159,23 @@ func _draw() -> void:
 
 	draw_string(ThemeDB.fallback_font, Vector2(-bar_width / 2.0, -50.0), "Lv " + str(level), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)
 
-
 # Makes the health drop wow
 func takeDamage(damage: float) -> void:
 	if currentHealth <= 0.0:
 		return
 	currentHealth = maxf(currentHealth - damage, 0.0)
+	gainCoins(int(damage))
 	queue_redraw()
+
 	if currentHealth == 0.0:
 		print("The hero died")
 		died.emit()
 		queue_free()
+
+# Gain coins 
+# The parameter is connected to the takeDamage function by the damage parameter
+func gainCoins(damageTaken) -> void:
+	damageRemainder += damageTaken
+	if damageRemainder >= 10:
+		coinCount += int(damageRemainder) / 10
+		damageRemainder = int(damageRemainder) % 10
