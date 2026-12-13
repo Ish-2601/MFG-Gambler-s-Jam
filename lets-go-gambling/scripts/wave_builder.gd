@@ -1,8 +1,8 @@
 extends PanelContainer
 
-signal wave_confirmed(enemies: Array[PackedScene], interval: float)
+signal wave_confirmed(enemies: Array[EnemyType], interval: float)
 
-@export var enemy_types: Array[EnemyType] = []
+var enemy_types: Array[EnemyType] = []
 
 @onready var title_label: Label = $VBoxContainer/TitleLabel
 @onready var points_label: Label = $VBoxContainer/PointsLabel
@@ -17,12 +17,14 @@ var min_points: int = 0
 var max_points: int = 0
 
 func _ready() -> void:
+	enemy_types = EnemyList.monsters()
 	for i in enemy_types.size():
 		counts.append(0)
 		add_row(i)
 	speed_slider.value_changed.connect(_on_speed_changed)
 	start_button.pressed.connect(_on_start_pressed)
 	_on_speed_changed(speed_slider.value)
+	hide()
 
 func open(wave_number: int, new_min: int, new_max: int) -> void:
 	min_points = new_min
@@ -74,8 +76,8 @@ func refresh() -> void:
 	for i in counts.size():
 		count_labels[i].text = str(counts[i])
 	var total := total_points()
-	points_label.text = "Points: %d   (Demon Lord expects %d, max %d)" % [total, min_points, max_points]
-	start_button.disabled = total < min_points or total > max_points
+	points_label.text = "Points: %d   (Demon Lord expects at least %d)" % [total, min_points]
+	start_button.disabled = total < min_points
 
 func _on_speed_changed(value: float) -> void:
 	if value <= 0.0:
@@ -84,9 +86,9 @@ func _on_speed_changed(value: float) -> void:
 		speed_label.text = "Spawn speed: one every %.2f s" % value
 
 func _on_start_pressed() -> void:
-	var wave: Array[PackedScene] = []
+	var wave: Array[EnemyType] = []
 	for i in counts.size():
 		for n in counts[i]:
-			wave.append(enemy_types[i].scene)
+			wave.append(enemy_types[i])
 	hide()
 	wave_confirmed.emit(wave, speed_slider.value)

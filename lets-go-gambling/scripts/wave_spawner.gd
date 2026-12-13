@@ -2,12 +2,14 @@ extends Node2D
 
 signal wave_finished
 
-var spawn_queue: Array[PackedScene] = []
+@export var enemy_scene: PackedScene
+
+var spawn_queue: Array[EnemyType] = []
 var spawn_interval: float = 0.5
 var spawn_timer: float = 0.0
 var wave_running := false
 
-func start_wave(enemies: Array[PackedScene], interval: float) -> void:
+func start_wave(enemies: Array[EnemyType], interval: float) -> void:
 	spawn_queue.assign(enemies)
 	spawn_queue.shuffle()
 	spawn_interval = interval
@@ -28,8 +30,12 @@ func _process(delta: float) -> void:
 		print("Wave cleared!")
 		wave_finished.emit()
 
-func spawn_enemy(scene: PackedScene) -> void:
+func spawn_enemy(type: EnemyType) -> void:
+	var scene := enemy_scene
+	if type.scene != null:
+		scene = type.scene
 	var enemy := scene.instantiate() as Node2D
+	enemy.setup(type)
 	get_parent().add_child(enemy)
 	enemy.global_position = random_edge_position()
 

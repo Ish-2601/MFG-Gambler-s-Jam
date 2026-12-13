@@ -1,12 +1,16 @@
+class_name Enemy
 extends CharacterBody2D
 
-@export var speed: float = 70.0
-@export var max_health: float = 20.0
 @export var attack_range: float = 70.0
-@export var slash_damage: float = 4.0
 @export var slash_cooldown: float = 1.2
 @export var slash_arc_degrees: float = 120.0
-@export var xp_value: int = 1
+
+var type: EnemyType
+var speed: float = 70.0
+var max_health: float = 20.0
+var slash_damage: float = 4.0
+var xp_value: int = 1
+var extra_size: float = 0.0
 
 var hero: Node2D
 var health: float
@@ -14,9 +18,22 @@ var slash_timer: float = 0.0
 var slash_visual_time: float = 0.0
 var slash_direction := Vector2.RIGHT
 
+func setup(new_type: EnemyType) -> void:
+	type = new_type
+	speed = type.speed
+	max_health = type.health
+	slash_damage = type.damage
+	xp_value = type.xp_value
+	extra_size = 32.0 * (type.size - 1.0)
+	attack_range += extra_size
+
 func _ready() -> void:
 	hero = get_tree().get_first_node_in_group("hero")
 	health = max_health
+	if type != null:
+		$Sprite2D.scale *= type.size
+		$Sprite2D.modulate = type.color
+		$CollisionShape2D.scale *= type.size
 
 func _physics_process(delta: float) -> void:
 	if slash_visual_time > 0.0:
@@ -55,7 +72,8 @@ func _draw() -> void:
 		var half_arc := deg_to_rad(slash_arc_degrees) / 2.0
 		draw_arc(Vector2.ZERO, attack_range, angle - half_arc, angle + half_arc, 24, Color.ORANGE_RED, 4.0)
 
-	var bar_width := 40.0
+	var bar_width := 40.0 + extra_size
+	var bar_y := -45.0 - extra_size
 	var fill := bar_width * health / max_health
-	draw_rect(Rect2(-bar_width / 2.0, -45.0, bar_width, 5.0), Color.DARK_RED)
-	draw_rect(Rect2(-bar_width / 2.0, -45.0, fill, 5.0), Color.GREEN)
+	draw_rect(Rect2(-bar_width / 2.0, bar_y, bar_width, 5.0), Color.DARK_RED)
+	draw_rect(Rect2(-bar_width / 2.0, bar_y, fill, 5.0), Color.GREEN)

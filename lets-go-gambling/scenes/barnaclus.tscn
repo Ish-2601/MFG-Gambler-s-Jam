@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cl2t5itsosebl"]
+
+[ext_resource type="PackedScene" uid="uid://c811jkef6mgxu" path="res://scenes/enemy.tscn" id="1_gql8n"]
+[ext_resource type="Script" uid="uid://br88718tjfsxq" path="res://scripts/barnaclus.gd" id="2_14y82"]
+[ext_resource type="Texture2D" uid="uid://bc5lw6s7xs44f" path="res://Assets/Temp Assets/Screenshot 2026-11-17 185113.png" id="3_14y82"]
+
+[node name="Barnaclus" unique_id=1769087012 instance=ExtResource("1_gql8n")]
+script = ExtResource("2_14y82")
+swing_range = 170.0
+swing_damage = 25.0
+swing_cooldown = 5.0
+swing_windup = 0.8
+swing_arc_degrees = 160.0
+leap_min_distance = 220.0
+leap_damage = 20.0
+leap_cooldown = 7.0
+leap_windup = 0.6
+leap_duration = 0.6
+leap_height = 120.0
+landing_radius = 130.0
+
+[node name="Sprite2D" parent="." index="1" unique_id=1425413110]
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("3_14y82")
