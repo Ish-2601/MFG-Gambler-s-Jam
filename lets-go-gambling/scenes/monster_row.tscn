@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/monster_row.gd" id="1_row"]
+
+[node name="MonsterRow" type="HBoxContainer" unique_id=1748203956]
+script = ExtResource("1_row")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1203984756]
+texture_filter = 1
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Info" type="VBoxContainer" parent="." unique_id=1594038271]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme_override_constants/separation = -2
+
+[node name="NameLabel" type="Label" parent="Info" unique_id=1847362015]
+layout_mode = 2
+text = "Grunt  -  1 pts"
+
+[node name="SummaryLabel" type="Label" parent="Info" unique_id=1029384756]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_font_sizes/font_size = 13
+text = "Walks up and hits him"
+
+[node name="MinusButton" type="Button" parent="." unique_id=1938475620]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+text = "-"
+
+[node name="CountLabel" type="Label" parent="." unique_id=1650293847]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+text = "0"
+horizontal_alignment = 1
+
+[node name="PlusButton" type="Button" parent="." unique_id=1293847560]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+text = "+"

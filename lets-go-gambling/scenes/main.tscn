@@ -6,9 +6,37 @@
 [ext_resource type="PackedScene" uid="uid://c811jkef6mgxu" path="res://scenes/enemy.tscn" id="2_sugp2"]
 [ext_resource type="Script" uid="uid://c0xjdyoxtwcih" path="res://scripts/wave_builder.gd" id="4_jyhfs"]
 [ext_resource type="Script" uid="uid://c03m562xcdfc5" path="res://scripts/message_panel.gd" id="5_tefeu"]
+[ext_resource type="PackedScene" path="res://scenes/environment.tscn" id="6_envir"]
+[ext_resource type="Script" path="res://scripts/pause_panel.gd" id="7_pause"]
+[ext_resource type="Script" path="res://scripts/camera.gd" id="8_cam"]
+[ext_resource type="Theme" path="res://Assets/UI/game_theme.tres" id="9_theme"]
+[ext_resource type="Script" path="res://scripts/speed_controls.gd" id="10_speed"]
+[ext_resource type="AudioStream" path="res://Assets/Sounds/text_blip.wav" id="11_blip"]
+[ext_resource type="Texture2D" path="res://Assets/UI/titlecard.png" id="12_title"]
+[ext_resource type="SpriteFrames" path="res://Assets/Characters/Demon/demon_frames.tres" id="13_demon"]
+[ext_resource type="Script" path="res://scripts/title_walker.gd" id="14_walker"]
+[ext_resource type="AudioStream" path="res://Assets/Music/background_music.ogg" id="15_music"]
+[ext_resource type="AudioStream" path="res://Assets/Sounds/button_click.wav" id="16_click"]
+[ext_resource type="AudioStream" path="res://Assets/Sounds/wave_start.wav" id="17_wave"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health"]
+bg_color = Color(0.45, 0.65, 0.45, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xp"]
+bg_color = Color(0.45, 0.55, 0.7, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_suspicion"]
+bg_color = Color(0.7, 0.35, 0.35, 1)
 
 [node name="Main" type="Node2D" unique_id=241676649]
+texture_filter = 1
 script = ExtResource("1_tefeu")
+
+[node name="Environment" parent="." unique_id=1395027716 instance=ExtResource("6_envir")]
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1647203958]
+anchor_mode = 0
+script = ExtResource("8_cam")
 
 [node name="Hero" parent="." unique_id=316431437 instance=ExtResource("1_0wfyh")]
 position = Vector2(571, 348)
@@ -17,39 +45,218 @@ position = Vector2(571, 348)
 script = ExtResource("2_0wfyh")
 enemy_scene = ExtResource("2_sugp2")
 
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1185930462]
+process_mode = 3
+stream = ExtResource("15_music")
+volume_db = -12.0
+autoplay = true
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=1093582716]
+process_mode = 3
+stream = ExtResource("16_click")
+volume_db = -8.0
+
+[node name="WaveStartSound" type="AudioStreamPlayer" parent="." unique_id=1372950184]
+stream = ExtResource("17_wave")
+volume_db = -6.0
+
 [node name="UI" type="CanvasLayer" parent="." unique_id=51066841]
 
-[node name="SuspicionLabel" type="Label" parent="UI" unique_id=868238681]
-offset_left = 16.0
-offset_top = 16.0
-offset_right = 56.0
-offset_bottom = 39.0
-
-[node name="MessagePanel" type="PanelContainer" parent="UI" unique_id=178934545]
-anchors_preset = 8
+[node name="TopBar" type="PanelContainer" parent="UI" unique_id=1203948576]
+visible = false
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
 offset_left = -20.0
-offset_top = -20.0
+offset_top = 8.0
 offset_right = 20.0
-offset_bottom = 20.0
+offset_bottom = 48.0
+grow_horizontal = 2
+theme = ExtResource("9_theme")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/TopBar" unique_id=1340958271]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="WaveLabel" type="Label" parent="UI/TopBar/HBoxContainer" unique_id=1458203967]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Wave 1 / 15"
+
+[node name="SuspicionLabel" type="Label" parent="UI/TopBar/HBoxContainer" unique_id=868238681]
+layout_mode = 2
+text = "Demon Lord's suspicion"
+
+[node name="SuspicionBar" type="ProgressBar" parent="UI/TopBar/HBoxContainer" unique_id=1592037460]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 20)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/fill = SubResource("StyleBoxFlat_suspicion")
+show_percentage = false
+
+[node name="SuspicionValue" type="Label" parent="UI/TopBar/HBoxContainer" unique_id=1067384529]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+text = "0 / 100"
+
+[node name="AppraisalPanel" type="PanelContainer" parent="UI" unique_id=1309847561]
+visible = false
+offset_left = 12.0
+offset_top = 64.0
+offset_right = 292.0
+offset_bottom = 104.0
+theme = ExtResource("9_theme")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/AppraisalPanel" unique_id=1748392016]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="AppraisalTitle" type="Label" parent="UI/AppraisalPanel/VBoxContainer" unique_id=1203847593]
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "Appraisal: the Hero"
+
+[node name="AppraisalLabel" type="Label" parent="UI/AppraisalPanel/VBoxContainer" unique_id=1592038471]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+
+[node name="HealthBar" type="ProgressBar" parent="UI/AppraisalPanel/VBoxContainer" unique_id=1820475913]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_health")
+show_percentage = false
+
+[node name="XPBar" type="ProgressBar" parent="UI/AppraisalPanel/VBoxContainer" unique_id=1938405721]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 7)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_xp")
+show_percentage = false
+
+[node name="AttacksTitle" type="Label" parent="UI/AppraisalPanel/VBoxContainer" unique_id=1102948573]
+layout_mode = 2
+text = "Attacks"
+
+[node name="AttacksLabel" type="Label" parent="UI/AppraisalPanel/VBoxContainer" unique_id=1785930264]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+
+[node name="DiceTitle" type="Label" parent="UI/AppraisalPanel/VBoxContainer" unique_id=1294857103]
+layout_mode = 2
+text = "Level-up dice"
+
+[node name="DiceHint" type="Label" parent="UI/AppraisalPanel/VBoxContainer" unique_id=1630495827]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_font_sizes/font_size = 13
+text = "Every level: +10 HP, +2 damage,
+then he rolls a dice for a bonus:"
+
+[node name="DiceLabel" type="Label" parent="UI/AppraisalPanel/VBoxContainer" unique_id=1847362950]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+
+[node name="LastRollLabel" type="Label" parent="UI/AppraisalPanel/VBoxContainer" unique_id=1059384726]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(248, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="FightPanel" type="PanelContainer" parent="UI" unique_id=1846392057]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 58.0
+offset_right = 20.0
+offset_bottom = 90.0
+grow_horizontal = 2
+theme = ExtResource("9_theme")
+
+[node name="FightLabel" type="Label" parent="UI/FightPanel" unique_id=1293847502]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Monsters left: 0      Hurt this wave: 0%  (aim for 35%+)"
+horizontal_alignment = 1
+
+[node name="WaveBanner" type="Label" parent="UI" unique_id=1659302748]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -120.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("5_tefeu")
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 52
+text = "Wave 1"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/MessagePanel" unique_id=462592942]
+[node name="SpeedControls" type="PanelContainer" parent="UI" node_paths=PackedStringArray("appraisal_panel", "pause_menu") unique_id=1702938465]
+process_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -12.0
+offset_top = -48.0
+offset_right = -12.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("9_theme")
+script = ExtResource("10_speed")
+appraisal_panel = NodePath("../AppraisalPanel")
+pause_menu = NodePath("../PausePanel")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/SpeedControls" unique_id=1193847562]
 layout_mode = 2
 
-[node name="MessageTitle" type="Label" parent="UI/MessagePanel/VBoxContainer" unique_id=523659597]
+[node name="PauseButton" type="Button" parent="UI/SpeedControls/HBoxContainer" unique_id=1594820374]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
+focus_mode = 0
+text = "Pause  [Space]"
 
-[node name="MessageBody" type="Label" parent="UI/MessagePanel/VBoxContainer" unique_id=863891180]
+[node name="FastButton" type="Button" parent="UI/SpeedControls/HBoxContainer" unique_id=1820394751]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
+focus_mode = 0
+text = "Speed: 1x  [F]"
 
-[node name="MessageButton" type="Button" parent="UI/MessagePanel/VBoxContainer" unique_id=623779010]
-layout_mode = 2
+[node name="PausedLabel" type="Label" parent="UI" unique_id=1475920384]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 40
+text = "PAUSED
+Space to resume"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="WaveBuilder" type="PanelContainer" parent="UI" unique_id=292193104]
 anchors_preset = 8
@@ -57,36 +264,257 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
+offset_left = 130.0
+offset_top = 20.0
+offset_right = 130.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("9_theme")
 script = ExtResource("4_jyhfs")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/WaveBuilder" unique_id=803109248]
 layout_mode = 2
+theme_override_constants/separation = 8
 
 [node name="TitleLabel" type="Label" parent="UI/WaveBuilder/VBoxContainer" unique_id=1762396783]
+unique_name_in_owner = true
 layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Plan wave 1"
 
 [node name="PointsLabel" type="Label" parent="UI/WaveBuilder/VBoxContainer" unique_id=913826181]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="EnemyRows" type="VBoxContainer" parent="UI/WaveBuilder/VBoxContainer" unique_id=1691151721]
+[node name="Columns" type="HBoxContainer" parent="UI/WaveBuilder/VBoxContainer" unique_id=1457203968]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="MonsterColumn" type="VBoxContainer" parent="UI/WaveBuilder/VBoxContainer/Columns" unique_id=1938274650]
 layout_mode = 2
 
-[node name="SpeedLabel" type="Label" parent="UI/WaveBuilder/VBoxContainer" unique_id=1217219780]
+[node name="MonstersLabel" type="Label" parent="UI/WaveBuilder/VBoxContainer/Columns/MonsterColumn" unique_id=1209384756]
+layout_mode = 2
+text = "Monsters"
+
+[node name="EnemyRows" type="VBoxContainer" parent="UI/WaveBuilder/VBoxContainer/Columns/MonsterColumn" unique_id=1691151721]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="SpeedSlider" type="HSlider" parent="UI/WaveBuilder/VBoxContainer" unique_id=1349813973]
+[node name="SideColumn" type="VBoxContainer" parent="UI/WaveBuilder/VBoxContainer/Columns" unique_id=1572039486]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="OrderLabel" type="Label" parent="UI/WaveBuilder/VBoxContainer/Columns/SideColumn" unique_id=1384950276]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="MalfunctionLabel" type="Label" parent="UI/WaveBuilder/VBoxContainer/Columns/SideColumn" unique_id=1475839206]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.5, 0.5, 1)
+autowrap_mode = 3
+
+[node name="ModifiersLabel" type="Label" parent="UI/WaveBuilder/VBoxContainer/Columns/SideColumn" unique_id=1928374651]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Modifiers (whole wave, 4 pts each)"
+
+[node name="StrengthCheck" type="CheckBox" parent="UI/WaveBuilder/VBoxContainer/Columns/SideColumn" unique_id=1102938475]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Strength: +50% damage"
+
+[node name="SpeedCheck" type="CheckBox" parent="UI/WaveBuilder/VBoxContainer/Columns/SideColumn" unique_id=1564738291]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Speed: +40% move speed"
+
+[node name="PoisonCheck" type="CheckBox" parent="UI/WaveBuilder/VBoxContainer/Columns/SideColumn" unique_id=1837465029]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Poison: hits poison him for 3 s"
+
+[node name="SpeedLabel" type="Label" parent="UI/WaveBuilder/VBoxContainer/Columns/SideColumn" unique_id=1217219780]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SpeedSlider" type="HSlider" parent="UI/WaveBuilder/VBoxContainer/Columns/SideColumn" unique_id=1349813973]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 max_value = 1.0
 step = 0.05
 value = 0.5
 
-[node name="StartButton" type="Button" parent="UI/WaveBuilder/VBoxContainer" unique_id=1053805069]
+[node name="StatusLabel" type="Label" parent="UI/WaveBuilder/VBoxContainer" unique_id=1749302856]
+unique_name_in_owner = true
 layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+horizontal_alignment = 1
+
+[node name="ButtonRow" type="HBoxContainer" parent="UI/WaveBuilder/VBoxContainer" unique_id=1320495867]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HelpButton" type="Button" parent="UI/WaveBuilder/VBoxContainer/ButtonRow" unique_id=1903847261]
+unique_name_in_owner = true
+layout_mode = 2
+text = "How to play"
+
+[node name="StartButton" type="Button" parent="UI/WaveBuilder/VBoxContainer/ButtonRow" unique_id=1053805069]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
 text = "Send Wave"
+
+[node name="MessagePanel" type="PanelContainer" parent="UI" unique_id=178934545]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 130.0
+offset_top = -20.0
+offset_right = 130.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("9_theme")
+script = ExtResource("5_tefeu")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/MessagePanel" unique_id=1584203117]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Portrait" type="TextureRect" parent="UI/MessagePanel/HBoxContainer" unique_id=706318452]
+texture_filter = 1
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/MessagePanel/HBoxContainer" unique_id=462592942]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MessageTitle" type="Label" parent="UI/MessagePanel/HBoxContainer/VBoxContainer" unique_id=523659597]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+
+[node name="MessageBody" type="Label" parent="UI/MessagePanel/HBoxContainer/VBoxContainer" unique_id=863891180]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="MessageButton" type="Button" parent="UI/MessagePanel/HBoxContainer/VBoxContainer" unique_id=623779010]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="TextSound" type="AudioStreamPlayer" parent="UI/MessagePanel" unique_id=1730495821]
+stream = ExtResource("11_blip")
+volume_db = -10.0
+max_polyphony = 3
+
+[node name="TitlePanel" type="ColorRect" parent="UI" unique_id=1630492817]
+theme = ExtResource("9_theme")
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="CenterContainer" type="CenterContainer" parent="UI/TitlePanel" unique_id=1287364019]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DemonGirl" type="AnimatedSprite2D" parent="UI/TitlePanel" unique_id=1592837460]
+texture_filter = 1
+position = Vector2(120, 575)
+scale = Vector2(1.5, 1.5)
+sprite_frames = ExtResource("13_demon")
+animation = &"stand"
+autoplay = "stand"
+script = ExtResource("14_walker")
+
+[node name="PanelContainer" type="PanelContainer" parent="UI/TitlePanel/CenterContainer" unique_id=1938475021]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/TitlePanel/CenterContainer/PanelContainer" unique_id=1904736152]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="GameTitle" type="TextureRect" parent="UI/TitlePanel/CenterContainer/PanelContainer/VBoxContainer" unique_id=1278305946]
+texture_filter = 1
+custom_minimum_size = Vector2(768, 192)
+layout_mode = 2
+texture = ExtResource("12_title")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Subtitle" type="Label" parent="UI/TitlePanel/CenterContainer/PanelContainer/VBoxContainer" unique_id=1517294068]
+layout_mode = 2
+text = "It's not like you WANT him to survive..."
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="UI/TitlePanel/CenterContainer/PanelContainer/VBoxContainer" unique_id=1092384756]
+layout_mode = 2
+text = "Start"
+
+[node name="QuitButton" type="Button" parent="UI/TitlePanel/CenterContainer/PanelContainer/VBoxContainer" unique_id=1783920465]
+layout_mode = 2
+text = "Quit"
+
+[node name="PausePanel" type="ColorRect" parent="UI" unique_id=1365029184]
+theme = ExtResource("9_theme")
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+script = ExtResource("7_pause")
+
+[node name="CenterContainer" type="CenterContainer" parent="UI/PausePanel" unique_id=1475920836]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="UI/PausePanel/CenterContainer" unique_id=1820394756]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/PausePanel/CenterContainer/PanelContainer" unique_id=1846203957]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PauseTitle" type="Label" parent="UI/PausePanel/CenterContainer/PanelContainer/VBoxContainer" unique_id=1159302847]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="UI/PausePanel/CenterContainer/PanelContainer/VBoxContainer" unique_id=1420957386]
+layout_mode = 2
+text = "Resume"
+
+[node name="QuitToTitleButton" type="Button" parent="UI/PausePanel/CenterContainer/PanelContainer/VBoxContainer" unique_id=1739046825]
+layout_mode = 2
+text = "Quit to title"

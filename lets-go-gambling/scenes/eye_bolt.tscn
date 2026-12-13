@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/eye_bolt.gd" id="1_bolt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bolt"]
+radius = 8.0
+
+[node name="EyeBolt" type="Area2D" unique_id=1630492758]
+z_index = 5
+script = ExtResource("1_bolt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1748392065]
+shape = SubResource("CircleShape2D_bolt")

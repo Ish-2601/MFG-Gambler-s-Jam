@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ch5rj45aj7e54"
+path="res://.godot/imported/voice_boss_incoming.wav-968cf000565d5f9808fa83d4ee99ac1c.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/Hero Voice/voice_boss_incoming.wav"
+dest_files=["res://.godot/imported/voice_boss_incoming.wav-968cf000565d5f9808fa83d4ee99ac1c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

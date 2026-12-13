@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://cl2t5itsosebl" path="res://scenes/barnaclus.tscn" id="1_barnaclus"]
+[ext_resource type="Texture2D" path="res://Assets/Bosses/barnaclus_yellow.png" id="2_yellow"]
+
+[node name="BarnaclusUnleashed" unique_id=1769087012 instance=ExtResource("1_barnaclus")]
+swing_damage = 45.0
+swing_cooldown = 2.8
+swing_windup = 0.6
+swing_arc_degrees = 200.0
+leap_damage = 40.0
+leap_cooldown = 4.0
+leap_windup = 0.5
+landing_radius = 160.0
+
+[node name="Sprite2D" parent="." index="1" unique_id=1425413110]
+texture = ExtResource("2_yellow")

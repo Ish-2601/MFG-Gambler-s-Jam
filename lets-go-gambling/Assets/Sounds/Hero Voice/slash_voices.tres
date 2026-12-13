@@ -1,0 +1,12 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" path="res://Assets/Sounds/Hero Voice/voice_slash_1.wav" id="1_voice"]
+[ext_resource type="AudioStream" path="res://Assets/Sounds/Hero Voice/voice_slash_2.wav" id="2_voice"]
+
+[resource]
+random_pitch = 1.05
+streams_count = 2
+stream_0/stream = ExtResource("1_voice")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("2_voice")
+stream_1/weight = 1.0

@@ -1,0 +1,68 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Tiles/Grass.png" id="1_t15pk"]
+[ext_resource type="Texture2D" path="res://Assets/Tiles/Grass2.png" id="2_qk106"]
+[ext_resource type="Texture2D" path="res://Assets/Tiles/Grass3.png" id="3_x1hhs"]
+[ext_resource type="Texture2D" path="res://Assets/Tiles/Grass4.png" id="4_3ec0e"]
+[ext_resource type="Texture2D" path="res://Assets/Tiles/Cave.png" id="5_5igv5"]
+[ext_resource type="Texture2D" path="res://Assets/Tiles/Cave2.png" id="6_rdued"]
+[ext_resource type="Texture2D" path="res://Assets/Tiles/Brick.png" id="7_08sdi"]
+[ext_resource type="Texture2D" path="res://Assets/Tiles/Brick2.png" id="8_sj7y8"]
+[ext_resource type="Texture2D" path="res://Assets/Tiles/Brick3.png" id="9_73igh"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_upbmm"]
+texture = ExtResource("1_t15pk")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u202w"]
+texture = ExtResource("2_qk106")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vj4bc"]
+texture = ExtResource("3_x1hhs")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qxpwt"]
+texture = ExtResource("4_3ec0e")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jht4c"]
+texture = ExtResource("5_5igv5")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ljdkl"]
+texture = ExtResource("6_rdued")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_10nqu"]
+texture = ExtResource("7_08sdi")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e00fx"]
+texture = ExtResource("8_sj7y8")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gfp6a"]
+texture = ExtResource("9_73igh")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[resource]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_upbmm")
+sources/1 = SubResource("TileSetAtlasSource_u202w")
+sources/2 = SubResource("TileSetAtlasSource_vj4bc")
+sources/3 = SubResource("TileSetAtlasSource_qxpwt")
+sources/4 = SubResource("TileSetAtlasSource_jht4c")
+sources/5 = SubResource("TileSetAtlasSource_ljdkl")
+sources/6 = SubResource("TileSetAtlasSource_10nqu")
+sources/7 = SubResource("TileSetAtlasSource_e00fx")
+sources/8 = SubResource("TileSetAtlasSource_gfp6a")

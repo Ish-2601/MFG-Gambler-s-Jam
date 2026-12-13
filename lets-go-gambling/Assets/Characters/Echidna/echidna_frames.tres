@@ -1,0 +1,65 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Characters/Echidna/EchidnaWalk.png" id="1_wyg5r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjp88"]
+atlas = ExtResource("1_wyg5r")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wg1kb"]
+atlas = ExtResource("1_wyg5r")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ickq2"]
+atlas = ExtResource("1_wyg5r")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0qhpw"]
+atlas = ExtResource("1_wyg5r")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_km52p"]
+atlas = ExtResource("1_wyg5r")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1kx7"]
+atlas = ExtResource("1_wyg5r")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ukju"]
+atlas = ExtResource("1_wyg5r")
+region = Rect2(448, 0, 64, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wjp88")
+}],
+"loop": 0,
+"name": &"stand",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wg1kb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ickq2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0qhpw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_km52p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1kx7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ukju")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]

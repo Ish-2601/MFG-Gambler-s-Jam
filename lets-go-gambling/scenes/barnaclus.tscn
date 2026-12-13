@@ -2,10 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://c811jkef6mgxu" path="res://scenes/enemy.tscn" id="1_gql8n"]
 [ext_resource type="Script" uid="uid://br88718tjfsxq" path="res://scripts/barnaclus.gd" id="2_14y82"]
-[ext_resource type="Texture2D" uid="uid://bc5lw6s7xs44f" path="res://Assets/Temp Assets/Screenshot 2026-11-17 185113.png" id="3_14y82"]
+[ext_resource type="Texture2D" path="res://Assets/Bosses/barnaclus_teal.png" id="3_14y82"]
+[ext_resource type="AudioStream" path="res://Assets/Sounds/boss_attack.wav" id="4_boss"]
 
 [node name="Barnaclus" unique_id=1769087012 instance=ExtResource("1_gql8n")]
 script = ExtResource("2_14y82")
+art_faces_left = true
 swing_range = 170.0
 swing_damage = 25.0
 swing_cooldown = 5.0
@@ -20,5 +22,18 @@ leap_height = 120.0
 landing_radius = 130.0
 
 [node name="Sprite2D" parent="." index="1" unique_id=1425413110]
-scale = Vector2(0.14, 0.14)
+texture_filter = 2
+scale = Vector2(0.25, 0.25)
 texture = ExtResource("3_14y82")
+
+[node name="AttackSound" parent="." index="2" unique_id=1204958372]
+stream = ExtResource("4_boss")
+volume_db = 0.0
+
+[node name="Blade" type="Line2D" parent="." unique_id=1832650417]
+visible = false
+points = PackedVector2Array(30, 0, 170, 0)
+width = 14.0
+default_color = Color(0.85, 0.85, 0.9, 1)
+begin_cap_mode = 2
+end_cap_mode = 2

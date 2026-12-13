@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://c811jkef6mgxu"]
 
-[ext_resource type="Script" uid="uid://0bshl4lhjv2o" path="res://scripts/enemy.gd" id="2_iifgy"]
-[ext_resource type="Texture2D" uid="uid://udc2v0kpgq4n" path="res://Assets/Temp Assets/Screenshot 2026-10-15 202643.png" id="3_epg4t"]
+[ext_resource type="Script" path="res://scripts/walking_enemy.gd" id="2_iifgy"]
+[ext_resource type="Texture2D" path="res://Assets/Monsters/grunt.png" id="3_epg4t"]
+[ext_resource type="AudioStream" path="res://Assets/Sounds/monster_attack.wav" id="4_attack"]
+[ext_resource type="AudioStream" path="res://Assets/Sounds/monster_deaths.tres" id="5_death"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_os5e7"]
 radius = 31.619484
@@ -14,5 +16,14 @@ script = ExtResource("2_iifgy")
 shape = SubResource("CircleShape2D_os5e7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1425413110]
-scale = Vector2(0.25, 0.25)
+texture_filter = 1
+scale = Vector2(1.2, 1.2)
 texture = ExtResource("3_epg4t")
+
+[node name="AttackSound" type="AudioStreamPlayer2D" parent="." unique_id=1204958372]
+stream = ExtResource("4_attack")
+volume_db = -8.0
+
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="." unique_id=1650293847]
+stream = ExtResource("5_death")
+volume_db = -10.0

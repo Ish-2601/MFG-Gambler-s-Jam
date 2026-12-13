@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dy08g2qkmh5j8"
+path="res://.godot/imported/voice_spin_time.wav-13be1285799209cc1f25406a46b52ef0.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/Hero Voice/voice_spin_time.wav"
+dest_files=["res://.godot/imported/voice_spin_time.wav-13be1285799209cc1f25406a46b52ef0.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

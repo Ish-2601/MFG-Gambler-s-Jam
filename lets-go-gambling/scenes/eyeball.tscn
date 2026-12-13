@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://c811jkef6mgxu" path="res://scenes/enemy.tscn" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/eyeball.gd" id="2_eyeball"]
+[ext_resource type="Texture2D" path="res://Assets/Monsters/eyeball.png" id="3_eyeball"]
+[ext_resource type="PackedScene" path="res://scenes/eye_bolt.tscn" id="4_bolt"]
+
+[node name="Eyeball" unique_id=1769087012 instance=ExtResource("1_enemy")]
+script = ExtResource("2_eyeball")
+art_faces_left = true
+slash_cooldown = 2.0
+bolt_scene = ExtResource("4_bolt")
+
+[node name="Sprite2D" parent="." index="1" unique_id=1425413110]
+texture_filter = 1
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("3_eyeball")
+offset = Vector2(0, -8)
+hframes = 17

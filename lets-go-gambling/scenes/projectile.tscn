@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/projectile.gd" id="1_proj"]
+[ext_resource type="Texture2D" path="res://Assets/Projectiles/fireball.png" id="2_fire"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_proj"]
+radius = 10.0
+
+[node name="Projectile" type="Area2D" unique_id=1203948571]
+script = ExtResource("1_proj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=874215390]
+shape = SubResource("CircleShape2D_proj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1640938221]
+texture_filter = 1
+rotation = -1.5707964
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_fire")
+hframes = 6

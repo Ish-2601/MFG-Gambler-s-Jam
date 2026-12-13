@@ -3,6 +3,7 @@ extends Node2D
 signal wave_finished
 
 @export var enemy_scene: PackedScene
+@export var end_delay: float = 0.8
 
 var spawn_queue: Array[EnemyType] = []
 var spawn_interval: float = 0.5
@@ -27,7 +28,7 @@ func _process(delta: float) -> void:
 
 	if spawn_queue.is_empty() and get_tree().get_nodes_in_group("enemies").is_empty():
 		wave_running = false
-		print("Wave cleared!")
+		await get_tree().create_timer(end_delay).timeout
 		wave_finished.emit()
 
 func spawn_enemy(type: EnemyType) -> void:

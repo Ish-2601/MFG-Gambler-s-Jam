@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://c811jkef6mgxu" path="res://scenes/enemy.tscn" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/slime.gd" id="2_slime"]
+[ext_resource type="Texture2D" path="res://Assets/Monsters/slime_fin.png" id="3_slime"]
+
+[node name="Slime" unique_id=1769087012 instance=ExtResource("1_enemy")]
+script = ExtResource("2_slime")
+
+[node name="Sprite2D" parent="." index="1" unique_id=1425413110]
+texture_filter = 1
+position = Vector2(0, 17)
+scale = Vector2(2.2, 2.2)
+texture = ExtResource("3_slime")
+offset = Vector2(0, -12)
+hframes = 16
