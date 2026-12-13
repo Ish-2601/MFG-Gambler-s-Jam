@@ -9,9 +9,8 @@ radius = 31.619484
 [node name="Enemy" type="CharacterBody2D" unique_id=1769087012 groups=["enemies"]]
 motion_mode = 1
 script = ExtResource("2_iifgy")
-xp_value = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1978816410 groups=["hero"]]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1978816410]
 shape = SubResource("CircleShape2D_os5e7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1425413110]

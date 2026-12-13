@@ -5,13 +5,7 @@
 [ext_resource type="Script" uid="uid://yklpx18ee3h6" path="res://scripts/wave_spawner.gd" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://c811jkef6mgxu" path="res://scenes/enemy.tscn" id="2_sugp2"]
 [ext_resource type="Script" uid="uid://c0xjdyoxtwcih" path="res://scripts/wave_builder.gd" id="4_jyhfs"]
-[ext_resource type="Script" uid="uid://bv8mo2mjoxdla" path="res://scripts/enemy_type.gd" id="5_tbgi4"]
-
-[sub_resource type="Resource" id="Resource_jyhfs"]
-script = ExtResource("5_tbgi4")
-display_name = "Grunt"
-scene = ExtResource("2_sugp2")
-metadata/_custom_type_script = "uid://bv8mo2mjoxdla"
+[ext_resource type="Script" uid="uid://c03m562xcdfc5" path="res://scripts/message_panel.gd" id="5_tefeu"]
 
 [node name="Main" type="Node2D" unique_id=241676649]
 script = ExtResource("1_tefeu")
@@ -21,8 +15,41 @@ position = Vector2(571, 348)
 
 [node name="WaveSpawner" type="Node2D" parent="." unique_id=519513182]
 script = ExtResource("2_0wfyh")
+enemy_scene = ExtResource("2_sugp2")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=51066841]
+
+[node name="SuspicionLabel" type="Label" parent="UI" unique_id=868238681]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 56.0
+offset_bottom = 39.0
+
+[node name="MessagePanel" type="PanelContainer" parent="UI" unique_id=178934545]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_tefeu")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/MessagePanel" unique_id=462592942]
+layout_mode = 2
+
+[node name="MessageTitle" type="Label" parent="UI/MessagePanel/VBoxContainer" unique_id=523659597]
+layout_mode = 2
+
+[node name="MessageBody" type="Label" parent="UI/MessagePanel/VBoxContainer" unique_id=863891180]
+layout_mode = 2
+
+[node name="MessageButton" type="Button" parent="UI/MessagePanel/VBoxContainer" unique_id=623779010]
+layout_mode = 2
 
 [node name="WaveBuilder" type="PanelContainer" parent="UI" unique_id=292193104]
 anchors_preset = 8
@@ -37,7 +64,6 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("4_jyhfs")
-enemy_types = Array[ExtResource("5_tbgi4")]([SubResource("Resource_jyhfs")])
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/WaveBuilder" unique_id=803109248]
 layout_mode = 2

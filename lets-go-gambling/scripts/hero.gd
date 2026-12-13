@@ -4,12 +4,12 @@ signal died
 
 @export var speed: float = 110.0
 @export var attack_range: float = 80.0
-@export var keep_distance: float = 60.0
-@export var danger_radius: float = 180.0
-@export var crowd_limit: int = 4
-@export var wall_margin: float = 150.0
-@export var wall_strength: float = 2.0
-@export var center_pull: float = 1.5
+@export var keep_distance: float = 60.0#If any enemy gets closer than this, you dip
+@export var danger_radius: float = 180.0#Enemy inside this is close and our mc shits itself
+@export var crowd_limit: int = 4#This many enemiees come he DIPS
+@export var wall_margin: float = 150.0#How close from the wall he gets before he gets pushed away
+@export var wall_strength: float = 2.0#How hard the wall pushes him
+@export var center_pull: float = 1.5#How hard the center pulls him towards like the middle of the scren
 
 @export var slash_damage: float = 10.0
 @export var slash_cooldown: float = 0.8
@@ -29,22 +29,23 @@ var coinCount = 0
 
 var level: int = 1
 var xp: int = 0
+var damage_this_wave: float = 0.0
 
 var slash_timer: float = 0.0
 var slash_visual_time: float = 0.0
 var slash_direction := Vector2.RIGHT
 
 func _ready() -> void:
-	currentHealth = healthMax
+	currentHealth = healthMax#Starting health is the max health we put above
 
 
 func _physics_process(delta: float) -> void:
-	var enemies := get_tree().get_nodes_in_group("enemies")
+	var enemies := get_tree().get_nodes_in_group("enemies") #list every enemy in the game
 
-	var nearest: Node2D = null
-	var nearest_distance := INF
-	var away := Vector2.ZERO
-	var nearby_count := 0
+	var nearest: Node2D = null#Closest enemy 
+	var nearest_distance := INF#How far the closest enemy is (starts at infinity(haha gojo)
+	var away := Vector2.ZERO#Arrow pointing away from nearby enemies
+	var nearby_count := 0#How many enemies are inside the yellow circle
 
 	if Input.is_action_just_pressed("test_damage"):
 		takeDamage(3)
@@ -52,29 +53,29 @@ func _physics_process(delta: float) -> void:
 		print(coinCount)
 
 # Finds enemy based on distance
-	for enemy: Node2D in enemies:
-		var distance := global_position.distance_to(enemy.global_position)
+	for enemy: Node2D in enemies:#Looks at every enemy
+		var distance := global_position.distance_to(enemy.global_position)#Is this the closest enemy so far? Remember it
 		if distance < nearest_distance:
 			nearest_distance = distance
-			nearest = enemy
-		if distance < danger_radius:
+			nearest = enemy#Is it inside the yellow circle? Count it and add a "get away from it" arrow
+		if distance < danger_radius:#1 = right next to him and 0 = edge of circle
 			nearby_count += 1
 			var closeness := 1.0 - distance / danger_radius
-			away += enemy.global_position.direction_to(global_position) * closeness
+			away += enemy.global_position.direction_to(global_position) * closeness#Make running away lean toward the middle of the screen (stronger near corners)
 
 	var screen_center := get_viewport_rect().size / 2
 	var edge_amount := global_position.distance_to(screen_center) / screen_center.length()
 	away += global_position.direction_to(screen_center) * edge_amount * center_pull
 
-	var direction := Vector2.ZERO
-	if nearby_count > crowd_limit:
+	var direction := Vector2.ZERO#Decide which way to move
+	if nearby_count > crowd_limit:#Too crowded: run away
 		direction = away.normalized()
 	elif nearest != null:
 		var to_enemy := global_position.direction_to(nearest.global_position)
-		if nearest_distance > attack_range:
+		if nearest_distance > attack_range:#Closest enemy is too far than walk toward it
 			direction = to_enemy
-		elif nearest_distance < keep_distance:
-			direction = away.normalized()
+		elif nearest_distance < keep_distance:#Closest enemy is too close than step back
+			direction = away.normalized()#Otherwise, enemy is in the sweet spot, stand still
 
 	direction += wall_push() * wall_strength
 	velocity = direction.normalized() * speed
@@ -115,7 +116,6 @@ func gain_xp(amount: int) -> void:
 		level_up()
 	queue_redraw()
 
-
 func level_up() -> void:
 	level += 1
 	healthMax += health_per_level
@@ -123,6 +123,9 @@ func level_up() -> void:
 	slash_damage += damage_per_level
 	print("Level up! Now level ", level)
 
+func heal(amount: float) -> void:
+	currentHealth = minf(currentHealth + amount, healthMax)
+	queue_redraw()
 
 func wall_push() -> Vector2:
 	var screen := get_viewport_rect().size
@@ -163,8 +166,10 @@ func _draw() -> void:
 func takeDamage(damage: float) -> void:
 	if currentHealth <= 0.0:
 		return
+	var before := currentHealth
 	currentHealth = maxf(currentHealth - damage, 0.0)
 	gainCoins(int(damage))
+	damage_this_wave += before - currentHealth
 	queue_redraw()
 
 	if currentHealth == 0.0:
